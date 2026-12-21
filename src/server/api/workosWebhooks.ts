@@ -414,7 +414,7 @@ export async function handleWebhook(webhook: Webhook) {
 }
 
 router.post('*', async (req, res) => {
-  if (!workos || isWorkOSEnabled || !env.WORKOS_WEBHOOK_SECRET) {
+  if (!workos || !isWorkOSEnabled || !env.WORKOS_WEBHOOK_SECRET) {
     logger.error('WorkOS credentials not found, aborting', {
       path: req.path,
     })
